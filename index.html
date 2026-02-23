@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Talk-U – Communication Assistant</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Talk-U</h1>
+    <p>Voice, Text & Hand Sign Based Communication</p>
+  </header>
+
+  <!-- Voice to Text -->
+  <section>
+    <h2>🎙 Voice to Text</h2>
+    <button id="micBtn">🎙 Start Mic</button>
+    <textarea id="voiceText" readonly placeholder="Your speech will appear here..."></textarea>
+  </section>
+
+  <!-- Text to Voice -->
+  <section>
+    <h2>🔊 Text to Speech</h2>
+    <input type="text" id="textInput" placeholder="Enter text here..." />
+    <button id="speakBtn">🔊 Speak</button>
+  </section>
+
+  <!-- Hand Detection -->
+  <section>
+    <h2>✋ Hand Gesture Detection</h2>
+    <button id="startCamera">🎥 Start Camera</button>
+    <div id="video-container">
+      <video id="video" autoplay muted playsinline></video>
+      <canvas id="canvas"></canvas>
+    </div>
+    <p id="gestureLabel">No hand detected</p>
+  </section>
+
+  <footer>
+    <p>Talk-U – Aavishkar | Voice • Text • Hand • AI Communication</p>
+    <div class="flowing-text">
+      <span>TalkU empowers communication beyond boundaries — Speak, Sign, and Connect seamlessly.</span>
+    </div>
+  </footer>
+
+  <!-- AI Mode (Coming Soon) -->
+  <div class="ai-toggle">
+    <label class="switch">
+      <input type="checkbox" disabled>
+      <span class="slider"></span>
+    </label>
+    <span class="ai-label">AI Mode</span>
+  </div>
+
+  <!-- MediaPipe -->
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"></script>
+
+  <!-- Scripts -->
+  <script src="ui.js"></script>
+  <script src="languageMode.js"></script>
+  <script src="handSigns.js"></script>
+</body>
+</html>
